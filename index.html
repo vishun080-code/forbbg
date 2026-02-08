@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💗 For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+height:100vh;
+background:radial-gradient(circle at top,#ffb6da,#ff5fa2,#240046);
+font-family:Poppins,sans-serif;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* stars */
+.star{
+position:absolute;
+width:2px;height:2px;
+background:white;
+opacity:.6;
+animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.1}}
+
+#card{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:30px;
+box-shadow:0 0 60px hotpink;
+max-width:520px;
+width:90%;
+z-index:2;
+}
+
+h1{
+font-family:Pacifico;
+font-size:42px;
+margin:0 0 10px;
+text-shadow:0 0 20px hotpink;
+}
+
+#text{
+font-size:22px;
+line-height:1.6;
+min-height:140px;
+white-space:pre-line;
+}
+
+#choose{
+font-family:Pacifico;
+font-size:34px;
+margin-top:10px;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.1)}
+}
+
+/* slideshow */
+#slideshow img{
+width:100%;
+border-radius:18px;
+margin-top:12px;
+display:none;
+}
+
+#caption{
+margin-top:6px;
+font-size:18px;
+opacity:.9;
+}
+
+/* hug */
+#hug{
+font-size:40px;
+margin-top:10px;
+animation:hug 2s infinite;
+}
+@keyframes hug{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.2)}
+}
+
+/* hearts */
+.heart{
+position:absolute;
+font-size:22px;
+opacity:.7;
+animation:float 7s linear infinite;
+}
+@keyframes float{
+from{transform:translateY(110vh)}
+to{transform:translateY(-10vh)}
+}
+
+/* fireworks */
+.firework{
+position:absolute;
+width:6px;height:6px;
+background:white;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+to{transform:translate(var(--x),var(--y));opacity:0}
+}
+
+#kissCounter{margin-top:6px}
+
+button{
+margin-top:10px;
+padding:10px 22px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:hotpink;
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px hotpink;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop autoplay>
+<source src="https://files.catbox.moe/4q0v9p.mp3" type="audio/mpeg">
+</audio>
+
+<div id="card">
+<h1>Hey 💗</h1>
+
+<div id="text"></div>
+
+<div id="slideshow">
+<img src="https://ibb.co/Y4XkSgRW">
+<img src="https://ibb.co/JWWHnW4P">
+<img src="https://ibb.co/gZy2CY1J">
+<img src="https://ibb.co/SwLDY9Xg">
+</div>
+
+<div id="caption"></div>
+
+<div id="hug">🤗</div>
+<div id="choose">I choose you 💞</div>
+
+<div id="kissCounter">Kisses: 0 💋</div>
+
+<button onclick="toggleMusic()">Music 🎵</button>
+</div>
+
+<script>
+const herName="Suchetha"; // change if needed
+
+// messages
+const messages=[
+`You make my days brighter,
+my heart calmer,
+and my life softer.`,
+`Every moment with you feels special.`,
+`I love you endlessly 💗`
+];
+
+// captions
+const captions=[
+"Us being cute 🥹",
+"One of my fav memories 💕",
+"My forever person 💗"
+];
+
+// typing
+let m=0,c=0;
+const box=document.getElementById("text");
+function type(t){
+box.textContent="";
+c=0;
+const x=setInterval(()=>{
+box.textContent+=t[c];
+c++;
+if(c>=t.length)clearInterval(x);
+},45);
+}
+type(messages[0]);
+m=1;
+setInterval(()=>{
+if(m<messages.length){type(messages[m]);m++;}else{fireworks();}
+},4000);
+
+// slideshow + swipe
+let slide=0;
+const imgs=document.querySelectorAll("#slideshow img");
+const cap=document.getElementById("caption");
+imgs[0].style.display="block";
+cap.innerText=captions[0];
+
+function showSlide(n){
+imgs[slide].style.display="none";
+slide=(n+imgs.length)%imgs.length;
+imgs[slide].style.display="block";
+cap.innerText=captions[slide];
+}
+setInterval(()=>showSlide(slide+1),3500);
+
+// swipe
+let startX=0;
+document.body.addEventListener("touchstart",e=>startX=e.touches[0].clientX);
+document.body.addEventListener("touchend",e=>{
+let dx=e.changedTouches[0].clientX-startX;
+if(dx>50)showSlide(slide-1);
+if(dx<-50)showSlide(slide+1);
+});
+
+// stars
+for(let i=0;i<80;i++){
+const s=document.createElement("div");
+s.className="star";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+document.body.appendChild(s);
+}
+
+// hearts
+setInterval(()=>{
+const h=document.createElement("div");
+h.className="heart";
+h.innerText="💗";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+},220);
+
+// kisses + heart burst
+let kisses=0;
+document.body.addEventListener("click",e=>{
+kisses++;
+document.getElementById("kissCounter").innerText=`Kisses: ${kisses} 💋`;
+heartBurst(e.clientX,e.clientY);
+});
+
+function heartBurst(x,y){
+for(let i=0;i<10;i++){
+const h=document.createElement("div");
+h.className="heart";
+h.innerText="💗";
+h.style.left=x+"px";
+h.style.top=y+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),800);
+}
+}
+
+// fireworks
+function fireworks(){
+for(let i=0;i<70;i++){
+const f=document.createElement("div");
+f.className="firework";
+f.style.left="50vw";
+f.style.top="50vh";
+f.style.setProperty("--x",(Math.random()*600-300)+"px");
+f.style.setProperty("--y",(Math.random()*600-300)+"px");
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+if(navigator.vibrate)navigator.vibrate([300,100,300,100,400]);
+}
+
+// music
+function toggleMusic(){
+const m=document.getElementById("music");
+m.paused?m.play():m.pause();
+}
+</script>
+
+</body>
+</html>
